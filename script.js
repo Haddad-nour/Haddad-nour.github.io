@@ -35,6 +35,7 @@ const translations = {
       certifications: "Certifications",
       interests: "Academic Interests",
       contact: "Contact",
+      volunteering: "Volunteering",
       menuOpen: "Open menu",
       menuClose: "Close menu",
       langSwitch: "Switch language",
@@ -207,6 +208,21 @@ const translations = {
       certAlt: "Certificate of Distinction — PFE Book 2026",
       certLabel: "View Certificate",
       downloadCert: "Download PDF",
+    },
+    volunteering: {
+      title: "Volunteering & Community Engagement",
+      role: "Community Volunteer",
+      org: "El Mad El Khairi Association",
+      location: "Tunis, Tunisia",
+      period: "2017 – 2020",
+      bullets: [
+        "Helped organise charitable initiatives and community outreach activities",
+        "Collected and distributed donations to families in need",
+        "Supported solidarity campaigns during Ramadan",
+        "Participated in local awareness initiatives and collaborated with fellow volunteers to prepare community activities",
+      ],
+      skillsLabel: "Skills",
+      skills: ["Teamwork", "Communication", "Organisation", "Empathy", "Social Responsibility"],
     },
     contact: {
       title: "Contact",
@@ -393,6 +409,7 @@ const translations = {
       certifications: "Certifications",
       interests: "Intérêts académiques",
       contact: "Contact",
+      volunteering: "Bénévolat",
       menuOpen: "Ouvrir le menu",
       menuClose: "Fermer le menu",
       langSwitch: "Changer de langue",
@@ -566,6 +583,21 @@ const translations = {
       certAlt: "Attestation de Distinction — PFE Book 2026",
       certLabel: "Voir l'attestation",
       downloadCert: "Télécharger le PDF",
+    },
+    volunteering: {
+      title: "Bénévolat et engagement associatif",
+      role: "Bénévole",
+      org: "Association El Mad El Khairi",
+      location: "Tunis, Tunisie",
+      period: "2017 – 2020",
+      bullets: [
+        "Contribution à l'organisation d'actions caritatives et d'initiatives solidaires",
+        "Collecte et distribution de dons aux familles en difficulté",
+        "Participation aux campagnes de solidarité pendant le Ramadan",
+        "Participation à des actions de sensibilisation et préparation des activités en collaboration avec les autres bénévoles",
+      ],
+      skillsLabel: "Compétences",
+      skills: ["Travail en équipe", "Communication", "Organisation", "Empathie", "Responsabilité sociale"],
     },
     contact: {
       title: "Contact",
@@ -1652,6 +1684,7 @@ function applyI18n(lang) {
     renderCertifications(lang);
     renderAcademicInterests(lang);
     renderAwards(lang);
+    renderVolunteering(lang);
     const loc = document.getElementById("contact-location");
     if (loc) loc.textContent = SITE.location[lang];
 
@@ -1987,6 +2020,41 @@ function renderAcademicInterests(lang) {
     </article>`).join("");
 }
 
+function renderVolunteering(lang) {
+  const container = document.getElementById("volunteering-list");
+  if (!container) return;
+  const tv = translations[lang].volunteering;
+  container.innerHTML = `
+    <article class="timeline-item">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-body volunteering-body">
+        <header class="timeline-header">
+          <div class="timeline-header-top">
+            <div class="timeline-header-text">
+              <h3>${tv.role}</h3>
+              <p class="timeline-company">${tv.org}</p>
+              <p class="timeline-period">
+                <span class="volunteering-location">${tv.location}</span>
+                <span class="volunteering-period-sep" aria-hidden="true"> · </span>
+                ${tv.period}
+              </p>
+            </div>
+            <div class="volunteering-icon" aria-hidden="true">🤝</div>
+          </div>
+        </header>
+        <ul class="timeline-bullets">
+          ${tv.bullets.map((b) => `<li>${b}</li>`).join("")}
+        </ul>
+        <div class="volunteering-skills">
+          <span class="volunteering-skills__label">${tv.skillsLabel}:</span>
+          <ul class="volunteering-skills__tags">
+            ${tv.skills.map((s) => `<li>${s}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    </article>`;
+}
+
 function updateSocialLinks() {
   const linkedinEls = document.querySelectorAll("[data-social='linkedin']");
   const githubEls = document.querySelectorAll("[data-social='github']");
@@ -2140,6 +2208,9 @@ function setLanguage(lang) {
 
 function initLanguage() {
   const stored = localStorage.getItem(STORAGE_KEY);
+  // Only honour a stored preference if the user explicitly chose it (not a legacy default).
+  // If the stored value equals the old default "fr" but was never explicitly set by the user
+  // we cannot distinguish it; to be safe we keep it. Clear localStorage to reset.
   const lang = translations[stored] ? stored : DEFAULT_LANG;
   setLanguage(lang);
 

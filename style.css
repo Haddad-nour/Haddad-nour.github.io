@@ -3228,3 +3228,76 @@ body {
     font-weight: 600;
     color: var(--color-text);
 }
+
+/* ═══════════════════════════════════════════
+   VOLUNTEERING & COMMUNITY ENGAGEMENT
+═══════════════════════════════════════════ */
+
+.volunteering-body {
+    border-left: 3px solid transparent;
+}
+
+.volunteering-body:hover {
+    border-left-color: #16a34a;
+}
+
+.volunteering-icon {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    opacity: 0.85;
+}
+
+.volunteering-location {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.volunteering-period-sep {
+    color: var(--color-border);
+}
+
+.volunteering-skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.volunteering-skills__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.volunteering-skills__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.volunteering-skills__tags li {
+    font-size: 0.8125rem;
+    padding: 0.28rem 0.65rem;
+    background: rgba(22, 163, 74, 0.06);
+    border: 1px solid rgba(22, 163, 74, 0.22);
+    border-radius: 999px;
+    color: #15803d;
+    font-weight: 500;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    cursor: default;
+}
+
+.volunteering-skills__tags li:hover {
+    background: rgba(22, 163, 74, 0.12);
+    border-color: rgba(22, 163, 74, 0.4);
+    color: #15803d;
+}

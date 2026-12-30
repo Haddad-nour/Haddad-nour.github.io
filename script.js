@@ -76,9 +76,9 @@ const translations = {
       highlightPrepa: "Scientific Preparatory Program — Physics and Chemistry (IPEIEM)",
       highlightAward: "🏆 1st Distinction Prize — PFE Book 2026, Assurance Zitouna Takaful",
       languagesTitle: "Languages",
-      langAr: "Arabic — Native",
-      langFr: "French — Fluent",
-      langEn: "English — Fluent",
+      langAr: { name: "Arabic", level: "Native", score: "" },
+      langFr: { name: "French", level: "Advanced / C1", score: "TCF TP — 524/699 (2026)" },
+      langEn: { name: "English", level: "Advanced / C1", score: "IELTS Academic — 7.0/9 (2026)" },
     },
     skills: {
       title: "Technical Skills",
@@ -450,9 +450,9 @@ const translations = {
       highlightPrepa: "Cycle préparatoire scientifique — Physique-Chimie (IPEIEM)",
       highlightAward: "🏆 1er Prix de Distinction — PFE Book 2026, Assurance Zitouna Takaful",
       languagesTitle: "Langues",
-      langAr: "Arabe — Langue maternelle",
-      langFr: "Français — Courant",
-      langEn: "Anglais — Courant",
+      langAr: { name: "Arabe", level: "Langue maternelle", score: "" },
+      langFr: { name: "Français", level: "Avancé / C1", score: "TCF TP — 524/699 (2026)" },
+      langEn: { name: "Anglais", level: "Avancé / C1", score: "IELTS Academic — 7,0/9 (2026)" },
     },
     skills: {
       title: "Compétences techniques",
@@ -1685,6 +1685,7 @@ function applyI18n(lang) {
     renderAcademicInterests(lang);
     renderAwards(lang);
     renderVolunteering(lang);
+    renderLanguages(lang);
     const loc = document.getElementById("contact-location");
     if (loc) loc.textContent = SITE.location[lang];
 
@@ -2020,13 +2021,27 @@ function renderAcademicInterests(lang) {
     </article>`).join("");
 }
 
+function renderLanguages(lang) {
+  const list = document.getElementById("about-languages-list");
+  if (!list) return;
+  const t = translations[lang].about;
+  const langs = [t.langAr, t.langFr, t.langEn];
+  list.innerHTML = langs.map(l => `
+    <li class="lang-item">
+      <span class="lang-item__name">${l.name}</span>
+      <span class="lang-item__level">${l.level}</span>
+      ${l.score ? `<span class="lang-item__score">${l.score}</span>` : ""}
+    </li>`).join("");
+}
+
 function renderVolunteering(lang) {
   const container = document.getElementById("volunteering-list");
   if (!container) return;
   const tv = translations[lang].volunteering;
   container.innerHTML = `
-    <article class="timeline-item volunteering-item">
-      <div class="timeline-body volunteering-body" style="grid-column: 1 / -1">
+    <article class="timeline-item">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-body volunteering-body">
         <header class="timeline-header">
           <div class="timeline-header-top">
             <div class="timeline-header-text">

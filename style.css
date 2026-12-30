@@ -3314,7 +3314,71 @@ body {
     color: #15803d;
 }
 
-/* Volunteering item — no timeline marker, full width */
+/* Volunteering item — consistent with timeline */
 .volunteering-item {
-    display: block;
+    display: grid;
+}
+
+/* ── Language list — structured items ── */
+.lang-item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+    padding-left: 1.1rem;
+    position: relative;
+}
+
+.lang-item__name {
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+}
+
+.lang-item__level {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.lang-item__level::before {
+    content: "—";
+    margin-right: 0.4rem;
+    color: var(--color-border);
+}
+
+.lang-item__score {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    white-space: nowrap;
+}
+
+/* Volunteering — force timeline line even on single item */
+#volunteering-list .timeline-marker::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+    width: 2px;
+    height: calc(100% + 2rem);
+    background: var(--color-border);
+}
+
+/* Experience — force line on last item to visually connect to Volunteering below */
+#experience-list .timeline-item:last-child .timeline-marker::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+    width: 2px;
+    height: calc(100% + 2rem);
+    background: var(--color-border);
 }

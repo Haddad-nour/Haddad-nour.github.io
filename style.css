@@ -3249,6 +3249,18 @@ body {
     opacity: 0.85;
 }
 
+.volunteering-logo {
+    width: 100px;
+    height: 66px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    padding: 4px;
+}
+
 .volunteering-location {
     color: var(--color-text-muted);
     font-size: 0.875rem;
@@ -3300,4 +3312,9 @@ body {
     background: rgba(22, 163, 74, 0.12);
     border-color: rgba(22, 163, 74, 0.4);
     color: #15803d;
+}
+
+/* Volunteering item — no timeline marker, full width */
+.volunteering-item {
+    display: block;
 }

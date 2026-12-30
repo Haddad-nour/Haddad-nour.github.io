@@ -2025,9 +2025,8 @@ function renderVolunteering(lang) {
   if (!container) return;
   const tv = translations[lang].volunteering;
   container.innerHTML = `
-    <article class="timeline-item">
-      <div class="timeline-marker" aria-hidden="true"></div>
-      <div class="timeline-body volunteering-body">
+    <article class="timeline-item volunteering-item">
+      <div class="timeline-body volunteering-body" style="grid-column: 1 / -1">
         <header class="timeline-header">
           <div class="timeline-header-top">
             <div class="timeline-header-text">
@@ -2039,7 +2038,7 @@ function renderVolunteering(lang) {
                 ${tv.period}
               </p>
             </div>
-            <div class="volunteering-icon" aria-hidden="true">🤝</div>
+            <img src="assets/images/logoelmadkhairi.png" alt="${lang === 'fr' ? 'Association El Mad El Khairi' : 'El Mad El Khairi Association'}" class="volunteering-logo" loading="lazy">
           </div>
         </header>
         <ul class="timeline-bullets">
